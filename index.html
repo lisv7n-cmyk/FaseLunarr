@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fase Lunar - 7 de septiembre 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000000;
+      color: #f0f0f0;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Estrellas ligeras parpadeantes */
+    .estrella {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: parpadeo 0.5s infinite alternate;
+    }
+
+    @keyframes parpadeo {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      color: #ffffff;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #luna {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #ff6666 0%, #990000 80%);
+      box-shadow: 0 0 30px rgba(255,0,0,0.5);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    p {
+      font-size: 16px;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      color: #ff6666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Fase Lunar - 7 de septiembre de 2025</h1>
+  <div id="luna"></div>
+  <p>Luna Llena - <strong>Luna de Sangre</strong></p>
+  <p>Un eclipse lunar se produce cuando la Tierra se interpone directamente entre el Sol y la Luna, proyectando su sombra sobre la superficie del satélite.</p>
+  <p>A medida que la Luna se adentra en la parte más profunda y central de la sombra de la Tierra, llamada umbra, su característico brillo plateado cambia a un tono cobrizo o rojizo distintivo. Debido a que la órbita de la Luna está inclinada, los eclipses lunares no ocurren todos los meses cuando hay luna llena, sino solo dos o tres veces al año, y solo son visibles en la mitad de la Tierra.</p>
+
+  <script>
+    // Crear unas pocas estrellas
+    const numEstrellas = 700;
+    for(let i=0; i<numEstrellas; i++){
+      const star = document.createElement('div');
+      star.className = 'estrella';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.animationDuration = (1 + Math.random()*2) + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+</body>
+</html>
